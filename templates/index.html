@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF → Word | Convertidor Premium</title>
+    <meta name="description" content="Convierte hasta 10 PDFs a Word (.docx) de forma rápida y segura. Por Jhoel Mauricio Legua Villegas Developer AI.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Animated background -->
+    <div class="bg-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <main class="app-wrapper">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-badge">
+                <i class="fa-solid fa-file-export"></i>
+            </div>
+            <div class="header-text">
+                <h1>PDF <span class="arrow">→</span> Word</h1>
+                <p>Conversión premium · Hasta 10 PDFs</p>
+            </div>
+        </header>
+
+        <!-- Main card -->
+        <div class="card" id="mainCard">
+            <form id="convertForm" enctype="multipart/form-data" novalidate>
+
+                <!-- Upload zone + file list (left panel) -->
+                <section class="panel panel-left">
+                    <div class="upload-zone" id="uploadArea" role="button" tabindex="0" aria-label="Zona de carga de PDFs">
+                        <input type="file" id="fileInput" name="pdf_files" accept=".pdf" multiple class="file-input" aria-hidden="true">
+                        <div class="upload-content">
+                            <div class="upload-icon-wrap">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </div>
+                            <p class="upload-title">Arrastra tus PDFs aquí</p>
+                            <p class="upload-sub">o <span class="link-text">haz clic para seleccionar</span></p>
+                            <p class="upload-limit">Máximo 10 archivos · PDF únicamente</p>
+                        </div>
+                    </div>
+
+                    <!-- File list -->
+                    <div class="file-list-wrap" id="fileListWrap" aria-live="polite">
+                        <div class="file-list-header">
+                            <span><i class="fa-solid fa-list-ul"></i> Archivos</span>
+                            <span class="badge" id="fileCountBadge">0 / 10</span>
+                        </div>
+                        <ul class="file-list" id="fileList"></ul>
+                        <p class="error-msg" id="errorMsg" role="alert"></p>
+                    </div>
+                </section>
+
+                <!-- Options (right panel) -->
+                <section class="panel panel-right">
+                    <div class="options-stack">
+
+                        <div class="field-group">
+                            <label for="conversion_mode">
+                                <i class="fa-solid fa-arrows-split-up-and-left"></i>
+                                Modo de conversión
+                            </label>
+                            <div class="select-wrap">
+                                <select id="conversion_mode" name="conversion_mode" class="custom-select">
+                                    <option value="individual" selected>Convertir individualmente (1 a 1)</option>
+                                    <option value="merge">Combinar en un único documento</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down select-arrow"></i>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="word_compatibility">
+                                <i class="fa-solid fa-file-word"></i>
+                                Compatibilidad Word
+                            </label>
+                            <div class="select-wrap">
+                                <select id="word_compatibility" name="word_compatibility" class="custom-select">
+                                    <option value="modern">Word Moderno (.docx)</option>
+                                    <option value="2007">Word 2007 – 2013 (.docx)</option>
+                                    <option value="legacy">Compatibilidad extendida</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down select-arrow"></i>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="output_name">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                                Nombre del documento
+                                <span class="optional-tag">opcional</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="output_name"
+                                name="output_name"
+                                placeholder="Por defecto: nombre del archivo original"
+                                class="custom-input"
+                                autocomplete="off"
+                            >
+                        </div>
+
+                        <!-- Progress bar area -->
+                        <div class="progress-wrap" id="progressWrap" aria-hidden="true">
+                            <div class="progress-header">
+                                <span id="progressLabel">Procesando...</span>
+                                <span id="progressPct">0%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-bar" id="progressBar"></div>
+                            </div>
+                            <p class="progress-hint" id="progressHint">Convirtiendo documentos, por favor espera.</p>
+                        </div>
+
+                        <button type="submit" id="submitBtn" class="btn-convert" disabled>
+                            <i class="fa-solid fa-wand-magic-sparkles btn-icon"></i>
+                            <span id="btnLabel">Convertir ahora</span>
+                        </button>
+                    </div>
+                </section>
+
+            </form>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <i class="fa-solid fa-shield-halved"></i>
+            Proceso local · Sin almacenamiento en servidor &nbsp;|&nbsp;
+            <span>© Jhoel Mauricio Legua Villegas Developer AI</span>
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

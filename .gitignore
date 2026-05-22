@@ -1,0 +1,23 @@
+# Entornos virtuales (Virtual Environments)
+venv/
+.venv/
+env/
+ENV/
+venv.bak/
+.env/
+
+# Caché de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Archivos de entorno y configuración local
+.env
+.flaskenv
+instance/
+dist/
+build/
+*.egg-info/
